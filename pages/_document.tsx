@@ -1,8 +1,10 @@
-import { Head, Html, Main, NextScript } from 'next/document';
+import NextDocument, { type DocumentContext, Head, Html, Main, NextScript } from 'next/document';
 
-export default function Document() {
+import { defaultLang, getLang, type Lang } from '@/config/i18n';
+
+export default function Document({ lang }: { lang: Lang }) {
   return (
-    <Html lang="en">
+    <Html lang={lang}>
       <Head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </Head>
@@ -13,3 +15,8 @@ export default function Document() {
     </Html>
   );
 }
+
+Document.getInitialProps = async (ctx: DocumentContext) => {
+  const initialProps = await NextDocument.getInitialProps(ctx);
+  return { ...initialProps, lang: getLang(ctx.pathname ?? defaultLang) };
+};
