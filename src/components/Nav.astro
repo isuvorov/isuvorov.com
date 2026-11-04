@@ -97,6 +97,11 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       margin-left: auto;
       margin-right: -32px;
     }
+
+    /* Без кнопки меню (итерация 1) сдвигать под неё нечего */
+    .nav__langs:last-child {
+      margin-right: 0;
+    }
   }
 
   .nav__langs a {

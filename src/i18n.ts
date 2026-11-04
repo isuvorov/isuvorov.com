@@ -27,26 +27,57 @@ export function switchLang(url: URL, to: Lang): string {
   return localize(to, rest.replace(/\.html$/, '').replace(/(^|\/)index$/, '') || '/');
 }
 
-export const hero: Record<Lang, { name: string; tagline: string; lead: [string, string]; primary: string; secondary: string }> = {
+type Texts = {
+  /** <title> и описание для поисковиков; в RU и EL латинское имя — чтобы находились по «Igor Suvorov» */
+  title: string;
+  description: string;
+  name: string;
+  tagline: string;
+  lead: [string, string];
+  primary: string;
+  secondary: string;
+  /** блок контактов: заголовок и подписи двух дверей */
+  doors: string;
+  founders: string;
+  engineers: string;
+};
+
+// Тексты RU и EL вычитаны Codex (лайф-менеджер: projects/personal-brand/files/copy-duet/cycle7-head/)
+export const hero: Record<Lang, Texts> = {
   en: {
+    title: 'Igor Suvorov — Programmer & Entrepreneur',
+    description: 'Igor Suvorov — programmer and entrepreneur. Convert your business into AI agents — and AI agents into business.',
     name: 'Igor Suvorov',
-    tagline: 'Programmer & Entrepreneur · Limassol',
+    tagline: 'Programmer & Entrepreneur',
     lead: ['Convert your business into AI agents —', 'and AI agents into business.'],
     primary: 'Message me on Telegram',
     secondary: 'All contacts',
+    doors: 'Two ways to reach me.',
+    founders: 'Founders · Telegram',
+    engineers: 'Engineers · I’m not hiring yet — send what you’ve built',
   },
   ru: {
+    title: 'Игорь Суворов (Igor Suvorov) — программист и предприниматель',
+    description: 'Игорь Суворов — программист и предприниматель. Превращаю бизнес в ИИ-агентов — а ИИ-агентов в бизнесы.',
     name: 'Игорь Суворов',
-    tagline: 'Программист и предприниматель · Лимассол',
-    lead: ['Превратите свой бизнес в AI-агентов —', 'а AI-агентов в бизнес.'],
+    tagline: 'Программист и предприниматель',
+    lead: ['Превращаю бизнес в ИИ-агентов —', 'а ИИ-агентов в бизнесы.'],
     primary: 'Написать в Telegram',
     secondary: 'Все контакты',
+    doors: 'Два способа связаться со мной.',
+    founders: 'Фаундерам · Telegram',
+    engineers: 'Инженерам · пока не нанимаю — пришлите то, что сделали сами',
   },
   el: {
-    name: 'Ιγκόρ Σουβόροφ',
-    tagline: 'Προγραμματιστής & Επιχειρηματίας · Λεμεσός',
+    title: 'Ίγκορ Σουβόροφ (Igor Suvorov) — προγραμματιστής και επιχειρηματίας',
+    description: 'Ίγκορ Σουβόροφ — προγραμματιστής και επιχειρηματίας. Μετατρέψτε την επιχείρησή σας σε AI agents — και τους AI agents σε επιχείρηση.',
+    name: 'Ίγκορ Σουβόροφ',
+    tagline: 'Προγραμματιστής & Επιχειρηματίας',
     lead: ['Μετατρέψτε την επιχείρησή σας σε AI agents —', 'και τους AI agents σε επιχείρηση.'],
     primary: 'Μήνυμα στο Telegram',
     secondary: 'Όλες οι επαφές',
+    doors: 'Δύο τρόποι να επικοινωνήσετε μαζί μου.',
+    founders: 'Για ιδρυτές · Telegram',
+    engineers: 'Για μηχανικούς · Δεν κάνω προσλήψεις ακόμη — στείλτε μου κάτι που έχετε φτιάξει',
   },
 };

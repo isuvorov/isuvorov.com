@@ -10,6 +10,10 @@ import heroImage from '../assets/images/hero-igor-white.webp';
 
 const lang = langFromUrl(Astro.url);
 const t = hero[lang];
+// Кириллица и греческий набраны запасным шрифтом, он шире Antonio: «Игорь Суворов» и «Ιγκόρ Σουβόροφ»
+// на ~30% длиннее «Igor Suvorov». На десктопе уменьшаем имя, чтобы влезало в одну строку, как английское;
+// на телефоне имя и так в две строки — размер общий
+const nameScale = lang === 'en' ? 1 : 0.74;
 ---
 
 <Layout>
@@ -32,8 +36,9 @@ const t = hero[lang];
       <div class="hero__grid">
         <div class="hero__content">
           <div class="hero__text">
-            <h1 class="display-xl hero__appear" style="--delay:0.2s" data-logo-host aria-label={t.name}>
-              {t.name.startsWith('I') ? <><LogoIS letters="I" />{t.name.slice(1)}</> : t.name}
+            <!-- У английского «I» нарисована логотипом; рядом скрытая буква, чтобы поисковик и скринридер читали «Igor Suvorov» -->
+            <h1 class="display-xl hero__appear" style={`--delay:0.2s;--name-scale:${nameScale}`} data-logo-host>
+              {t.name.startsWith('I') ? <><LogoIS letters="I" /><span class="sr-only">I</span>{t.name.slice(1)}</> : t.name}
             </h1>
             <p class="hero__tagline hero__appear" style="--delay:0.25s">{t.tagline}</p>
             <p class="hero__lead hero__appear" style="--delay:0.3s">
@@ -52,13 +57,13 @@ const t = hero[lang];
 
   <!-- Контакты -->
   <section class="contacts section container" id="contacts">
-    <h2 class="display-lg" data-reveal>Two ways to reach me.</h2>
+    <h2 class="display-lg" data-reveal>{t.doors}</h2>
     <ul class="direct" data-reveal style="--delay:0.1s">
       {
         contacts.map((d) => (
           <li>
             <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="direct__item">
-              <span class="small">{d.label}</span>
+              <span class="small">{t[d.door]}</span>
               <span class="display-sm">{d.value}</span>
               <Icon name="arrow-up-right" size={28} class="direct__icon" />
             </a>
@@ -170,7 +175,7 @@ const t = hero[lang];
   }
 
   .hero__text h1 {
-    font-size: 124px;
+    font-size: calc(124px * var(--name-scale, 1));
   }
 
   .hero__tagline {
@@ -245,7 +250,7 @@ const t = hero[lang];
     }
 
     .hero__text h1 {
-      font-size: 108px;
+      font-size: calc(108px * var(--name-scale, 1));
     }
   }
 

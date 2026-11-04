@@ -8,8 +8,8 @@ export const links = {
   jobs: 'job@isuvorov.com',
 };
 
-// Две двери; почта, GitHub и LinkedIn — в подвале
+// Две двери; подписи — в i18n.ts, почта, GitHub и LinkedIn — в подвале
 export const contacts = [
-  { label: 'Founders · Telegram', value: '@isuvorov', href: links.telegram },
-  { label: 'Engineers · I’m not hiring yet — send what you’ve built', value: links.jobs, href: `mailto:${links.jobs}` },
-];
+  { door: 'founders', value: '@isuvorov', href: links.telegram },
+  { door: 'engineers', value: links.jobs, href: `mailto:${links.jobs}` },
+] as const;

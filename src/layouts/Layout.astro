@@ -12,7 +12,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { people, type Person } from '../data/people';
-import { langFromUrl } from '../i18n';
+import { hero, langFromUrl, langs, switchLang } from '../i18n';
 import { links } from '../data/site';
 
 interface Props {
@@ -21,8 +21,11 @@ interface Props {
   person?: Person;
 }
 
-const { title, person = people.igor, description = person.description } = Astro.props;
-const fullTitle = title ? `${title} — ${person.name}` : `${person.name} — ${person.tagline}`;
+const lang = langFromUrl(Astro.url);
+const t = hero[lang];
+const { title, person = people.igor, description = t.description } = Astro.props;
+const fullTitle = title ? `${title} — ${t.name}` : t.title;
+const site = 'https://isuvorov.com';
 
 // Person для Google: связывает сайт с профилями, чтобы по имени находился именно этот Игорь Суворов
 const jsonLd = {
@@ -38,7 +41,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={langFromUrl(Astro.url)}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,6 +49,11 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={{ en: 'en_US', ru: 'ru_RU', el: 'el_GR' }[lang]} />
+    <link rel="canonical" href={new URL(switchLang(Astro.url, lang), site)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchLang(Astro.url, l), site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(switchLang(Astro.url, 'en'), site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
