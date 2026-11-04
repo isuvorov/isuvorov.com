@@ -1,0 +1,7 @@
+---
+import Contact from '../../views/Contact.astro';
+
+export const getStaticPaths = () => [{ params: { lang: 'ru' } }, { params: { lang: 'el' } }];
+---
+
+<Contact />

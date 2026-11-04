@@ -1,69 +1,23 @@
 {
-  "name": "n",
-  "version": "0.1.0",
+  "name": "isuvorov.com",
+  "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "export": "next export",
-    "lint": "next lint"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
-    "@tailwindcss/typography": "^0.5.10",
-    "gray-matter": "^4.0.3",
-    "markdown-it": "^13.0.2",
-    "next": "13.5.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-markdown": "^9.0.0",
-    "react-syntax-highlighter": "^15.5.0",
-    "remark-gfm": "^4.0.0"
+    "@fontsource-variable/antonio": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/fira-sans-extra-condensed": "^5.3.0",
+    "@fontsource/homemade-apple": "^5.3.0",
+    "astro": "^7.4.4"
   },
   "devDependencies": {
-    "@lskjs/eslint-config": "^3.12.0",
-    "@types/markdown-it": "^13.0.2",
-    "@types/node": "^20.8.4",
-    "@types/react": "^18.2.27",
-    "@types/react-dom": "^18.2.12",
-    "@types/react-syntax-highlighter": "^15.5.8",
-    "autoprefixer": "^10.4.16",
-    "eslint": "^8.51.0",
-    "eslint-config-next": "13.5.4",
-    "postcss": "^8",
-    "prettier": "^3.0.3",
-    "prettier-plugin-tailwindcss": "^0.5.5",
-    "tailwindcss": "^3.3.3",
-    "typescript": "^5.2.2"
-  },
-  "prettier": "@lskjs/eslint-config/prettier",
-  "eslintConfig3": {
-    "extends": [
-      "next/core-web-vitals",
-      "prettier"
-    ],
-    "rules": {
-      "@next/next/no-html-link-for-pages": "off",
-      "import/no-cycle": "off"
-    }
-  },
-  "eslintConfig": {
-    "extends": [
-      "@lskjs/eslint-config",
-      "plugin:@next/next/recommended"
-    ],
-    "rules": {
-      "react/react-in-jsx-scope": "off"
-    },
-    "settings": {
-      "import/resolver": {
-        "typescript": {
-          "project": [
-            "tsconfig.json",
-            "apps/*/tsconfig.json"
-          ]
-        }
-      }
-    }
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

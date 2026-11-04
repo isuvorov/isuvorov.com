@@ -1,0 +1,7 @@
+---
+import Home from '../../views/Home.astro';
+
+export const getStaticPaths = () => [{ params: { lang: 'ru' } }, { params: { lang: 'el' } }];
+---
+
+<Home />

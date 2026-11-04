@@ -1,0 +1,57 @@
+---
+import type { Person } from '../data/people';
+import { langFromUrl, localize } from '../i18n';
+import { links as contacts } from '../data/site';
+
+const { person } = Astro.props as { person: Person };
+const links = [
+  { href: person.base || '/', label: 'Home' },
+  { href: `${person.base}/about`, label: 'About' },
+  { href: `${person.base}/work`, label: 'Work with me' },
+  { href: `${person.base}/contact`, label: 'Contact' },
+  { href: contacts.github, label: 'GitHub' },
+  { href: contacts.linkedin, label: 'LinkedIn' },
+  { href: contacts.telegram, label: 'Telegram' },
+  { href: `mailto:${contacts.email}`, label: contacts.email },
+];
+---
+
+<footer class="footer">
+  <p>© {new Date().getFullYear()} {person.name}, All rights reserved</p>
+  <nav aria-label="Footer">
+    {links.map((l) => <a href={localize(langFromUrl(Astro.url), l.href)}>{l.label}</a>)}
+  </nav>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px var(--gutter) 32px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 1023.98px) {
+    .footer {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+
+    nav {
+      gap: 12px 20px;
+    }
+  }
+</style>

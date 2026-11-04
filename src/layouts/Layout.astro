@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/antonio';
+import '@fontsource-variable/archivo';
+import '@fontsource/homemade-apple';
+// Antonio и Archivo без кириллицы и греческого — эти буквы берём из Fira Sans Extra Condensed и Inter
+import '@fontsource/fira-sans-extra-condensed/cyrillic-500.css';
+import '@fontsource/fira-sans-extra-condensed/cyrillic-700.css';
+import '@fontsource/fira-sans-extra-condensed/greek-500.css';
+import '@fontsource/fira-sans-extra-condensed/greek-700.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { people, type Person } from '../data/people';
+import { langFromUrl } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  person?: Person;
+}
+
+const { title, person = people.igor, description = person.description } = Astro.props;
+const fullTitle = title ? `${title} — ${person.name}` : `${person.name} — ${person.tagline}`;
+---
+
+<!doctype html>
+<html lang={langFromUrl(Astro.url)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Nav person={person} i18n={person === people.igor} />
+    <main>
+      <slot />
+    </main>
+    <Footer person={person} />
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
