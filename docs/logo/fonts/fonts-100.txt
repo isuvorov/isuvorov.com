@@ -1,0 +1,100 @@
+001|Oswald
+002|Anton
+003|Bebas Neue
+004|League Gothic
+005|Fjalla One
+006|Archivo Narrow
+007|Barlow Condensed
+008|Barlow Semi Condensed
+009|Roboto Condensed
+010|Saira Condensed
+011|Saira Extra Condensed
+012|Encode Sans Condensed
+013|Cabin Condensed
+014|Fira Sans Condensed
+015|Fira Sans Extra Condensed
+016|IBM Plex Sans Condensed
+017|Pathway Gothic One
+018|Antonio
+019|Big Shoulders Display
+020|Big Shoulders Text
+021|Teko
+022|Khand
+023|Rajdhani
+024|Squada One
+025|Six Caps
+026|Yanone Kaffeesatz
+027|Pragati Narrow
+028|PT Sans Narrow
+029|Asap Condensed
+030|Sofia Sans Condensed
+031|Sofia Sans Extra Condensed
+032|Mohave
+033|Smooch Sans
+034|Staatliches
+035|Alumni Sans
+036|Bayon
+037|Passion One
+038|Francois One
+039|Pathway Extreme
+040|League Spartan
+041|Advent Pro
+042|Kanit
+043|Instrument Sans
+044|Schibsted Grotesk
+045|Bricolage Grotesque
+046|Familjen Grotesk
+047|Hanken Grotesk
+048|Space Grotesk
+049|Inter Tight
+050|Manrope
+051|Sora
+052|Syne
+053|Unbounded
+054|Archivo Black
+055|Outfit
+056|Montserrat
+057|Poppins
+058|Work Sans
+059|DM Sans
+060|Plus Jakarta Sans
+061|Urbanist
+062|Lexend
+063|Red Hat Display
+064|Figtree
+065|Onest
+066|Geologica
+067|Raleway
+068|Josefin Sans
+069|Jost
+070|Questrial
+071|Tenor Sans
+072|Julius Sans One
+073|Federo
+074|Michroma
+075|Playfair Display
+076|Bodoni Moda
+077|DM Serif Display
+078|Abril Fatface
+079|Cormorant Garamond
+080|Cinzel
+081|Libre Caslon Display
+082|Prata
+083|Gloock
+084|Fraunces
+085|Instrument Serif
+086|Young Serif
+087|Marcellus
+088|Forum
+089|Italiana
+090|Bellefair
+091|Rozha One
+092|Yeseva One
+093|Libre Bodoni
+094|Noto Serif Display
+095|EB Garamond
+096|Gilda Display
+097|Old Standard TT
+098|Zilla Slab
+099|Alfa Slab One
+100|Bevan

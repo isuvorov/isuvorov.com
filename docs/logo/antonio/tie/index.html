@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>IS · галстук при наведении</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#efede8;font:14px/1.4 -apple-system,Helvetica,sans-serif;color:#555}
+#logo{width:min(46vh,420px);cursor:pointer} #logo svg{display:block;width:100%;height:auto}
+.dot{fill:var(--dot,#1b1b1b);transition:fill .3s}
+.bar{position:fixed;bottom:18px;left:0;right:0;display:flex;gap:22px;justify-content:center;align-items:center}
+label{display:flex;gap:6px;align-items:center} button{font:inherit;padding:4px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer} button.on{background:#1b1b1b;color:#fff}
+</style>
+<div id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1962 2360"><rect width="1962" height="2360" fill="#efede8"/><g transform="translate(300 2060) scale(1 -1)" fill="#1b1b1b"><path id="stem" d="M138.0 0.0 L272.0 0.0 L406.0 0.0 L406.0 1760.0 L138.0 1760.0Z"/><path id="dot" class="dot" d="M138.0 1492.0 L406.0 1492.0 L406.0 1760.0 L138.0 1760.0Z"/><path transform="translate(543 0)" d="M453 -20Q343 -20 269.5 14.5Q196 49 153.5 115.5Q111 182 93.0 277.5Q75 373 75 495V652H329V475Q329 333 353.0 271.0Q377 209 448 209Q496 209 520.5 231.5Q545 254 553.5 303.5Q562 353 562 433Q562 532 520.5 614.0Q479 696 395 784L265 918Q211 974 167.5 1037.0Q124 1100 98.5 1177.5Q73 1255 73 1351Q73 1490 107.0 1586.0Q141 1682 222.0 1731.5Q303 1781 444 1781Q550 1781 618.5 1748.5Q687 1716 725.5 1653.5Q764 1591 780.0 1501.5Q796 1412 796 1297V1188H549V1314Q549 1394 540.5 1447.0Q532 1500 509.0 1526.5Q486 1553 442 1553Q400 1553 374.0 1534.5Q348 1516 336.5 1477.5Q325 1439 325 1378Q325 1323 339.0 1283.0Q353 1243 382.0 1206.0Q411 1169 454 1123L599 966Q703 854 761.0 733.0Q819 612 819 463Q819 305 785.0 197.5Q751 90 671.0 35.0Q591 -20 453 -20Z"/></g></svg></div>
+<div class="bar"><span>наведи на логотип · клик — зафиксировать</span>
+<label>Длительность <input id="dur" type="range" min="200" max="1500" step="50" value="550"><output id="do">550 мс</output></label>
+<label>Старт <select id="st"><option value="w">цельная I</option><option value="g">зазор 0.75s</option></select></label>
+<button id="loop">⟳ по кругу</button>
+<label>Узел <select id="col"><option value="#1b1b1b">чёрный</option><option value="#a3141f">красный</option><option value="#c8a24a">золото</option></select></label></div>
+<script>
+const AG=[[138, 0], [272.0, 0], [406, 0], [406, 1291.0], [138, 1291.0]],AW=[[138, 0], [272.0, 0], [406, 0], [406, 1760], [138, 1760]],B=[[111.20000000000002, 160.79999999999998], [272.0, 0], [432.79999999999995, 160.79999999999998], [355.08, 1291.0], [188.92000000000002, 1291.0]],SQ=[[138, 1492], [406, 1492], [406, 1760], [138, 1760]],C=[272.0, 1626.0];
+let A=AW;
+const stem=document.getElementById('stem'),dot=document.getElementById('dot'),logo=document.getElementById('logo');
+const poly=p=>'M'+p.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')+'Z';
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function draw(t){const e=ease(t);
+  stem.setAttribute('d',poly(A.map(([x,y],i)=>[x+(B[i][0]-x)*e,y+(B[i][1]-y)*e])));
+  const a=45*e*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+  dot.setAttribute('d',poly(SQ.map(([x,y])=>[C[0]+(x-C[0])*ca-(y-C[1])*sa,C[1]+(x-C[0])*sa+(y-C[1])*ca])));}
+let t=0,target=0,last=0,pinned=false,raf=0,looping=false,lt=0;
+function tick(now){const dt=(now-last)/+dur.value;last=now;
+  t=target>t?Math.min(target,t+dt):Math.max(target,t-dt);draw(t);
+  if(t!==target){raf=requestAnimationFrame(tick)}else{raf=0;if(looping)lt=setTimeout(()=>go(1-target),650)}}
+function go(v){target=v;if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+logo.onmouseenter=()=>{if(!looping)go(1)};logo.onmouseleave=()=>{if(!pinned&&!looping)go(0)};
+loop.onclick=()=>{looping=!looping;loop.classList.toggle('on',looping);loop.textContent=looping?'■ стоп':'⟳ по кругу';clearTimeout(lt);go(looping?1-Math.round(t):(pinned?1:0))};
+st.onchange=()=>{A=st.value==='w'?AW:AG;draw(t)};
+logo.onclick=()=>{if(looping)return;pinned=!pinned;go(pinned?1:0)};
+dur.oninput=()=>dO.textContent=dur.value+' мс';const dO=document.getElementById('do');
+col.onchange=()=>document.documentElement.style.setProperty('--dot',col.value);
+</script></html>
