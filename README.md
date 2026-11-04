@@ -13,4 +13,5 @@ npm run check   # type check
 - **Texts** — `src/data/site.ts` (contacts) and `src/i18n.ts` (hero in EN/RU/EL)
 - **Page** — `src/views/Home.astro`, routes in `src/pages/`
 - **Logo IS** — `src/components/LogoIS.astro`, sources in `docs/logo/`
+- **Rules for agents** — `CLAUDE.md` (e.g. RU always «Программист-предприниматель»)
 - **Docs** — final copy `docs/site-copy.md`, slogan candidates `docs/hero-shortlist.md`, photos `docs/photos/`
