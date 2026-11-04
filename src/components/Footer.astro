@@ -5,10 +5,6 @@ import { links as contacts } from '../data/site';
 
 const { person } = Astro.props as { person: Person };
 const links = [
-  { href: person.base || '/', label: 'Home' },
-  { href: `${person.base}/about`, label: 'About' },
-  { href: `${person.base}/work`, label: 'Work with me' },
-  { href: `${person.base}/contact`, label: 'Contact' },
   { href: contacts.github, label: 'GitHub' },
   { href: contacts.linkedin, label: 'LinkedIn' },
   { href: contacts.telegram, label: 'Telegram' },

@@ -1,5 +1,5 @@
 // Языки сайта Игоря: английский в корне, остальные под префиксом /ru, /el.
-// Пока переведён только первый экран (hero); остальные тексты страниц — английские.
+// Переведён первый экран (hero); подписи контактов — английские.
 export const langs = ['en', 'ru', 'el'] as const;
 export type Lang = (typeof langs)[number];
 
@@ -7,7 +7,8 @@ export const langNames: Record<Lang, string> = { en: 'EN', ru: 'RU', el: 'EL' };
 
 /** Язык по адресу страницы: /ru/… → ru, всё остальное → en */
 export function langFromUrl(url: URL): Lang {
-  const segment = url.pathname.split('/')[1];
+  // При сборке в файлы адрес страницы — /ru.html, поэтому расширение отрезаем
+  const segment = url.pathname.split('/')[1].replace(/\.html$/, '');
   return (langs as readonly string[]).includes(segment) ? (segment as Lang) : 'en';
 }
 
@@ -23,29 +24,29 @@ export function localize(lang: Lang, href: string): string {
 export function switchLang(url: URL, to: Lang): string {
   const from = langFromUrl(url);
   const rest = from === 'en' ? url.pathname : url.pathname.slice(from.length + 1) || '/';
-  return localize(to, rest.replace(/\.html$/, '') || '/');
+  return localize(to, rest.replace(/\.html$/, '').replace(/(^|\/)index$/, '') || '/');
 }
 
 export const hero: Record<Lang, { name: string; tagline: string; lead: [string, string]; primary: string; secondary: string }> = {
   en: {
     name: 'Igor Suvorov',
-    tagline: 'Programmer & Entrepreneur',
+    tagline: 'Programmer & Entrepreneur · Limassol',
     lead: ['Convert your business into AI agents —', 'and AI agents into business.'],
-    primary: 'Get in touch',
-    secondary: 'Learn more',
+    primary: 'Message me on Telegram',
+    secondary: 'All contacts',
   },
   ru: {
     name: 'Игорь Суворов',
-    tagline: 'Программист и предприниматель',
+    tagline: 'Программист и предприниматель · Лимассол',
     lead: ['Превратите свой бизнес в AI-агентов —', 'а AI-агентов в бизнес.'],
-    primary: 'Связаться',
-    secondary: 'Подробнее',
+    primary: 'Написать в Telegram',
+    secondary: 'Все контакты',
   },
   el: {
     name: 'Ιγκόρ Σουβόροφ',
-    tagline: 'Προγραμματιστής & Επιχειρηματίας',
+    tagline: 'Προγραμματιστής & Επιχειρηματίας · Λεμεσός',
     lead: ['Μετατρέψτε την επιχείρησή σας σε AI agents —', 'και τους AI agents σε επιχείρηση.'],
-    primary: 'Επικοινωνία',
-    secondary: 'Μάθετε περισσότερα',
+    primary: 'Μήνυμα στο Telegram',
+    secondary: 'Όλες οι επαφές',
   },
 };

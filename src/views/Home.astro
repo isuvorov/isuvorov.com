@@ -4,11 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import LogoIS from '../components/LogoIS.astro';
-import Cta from '../components/Cta.astro';
 import { hero, langFromUrl } from '../i18n';
-import { links, projects } from '../data/site';
+import { contacts, links } from '../data/site';
 import heroImage from '../assets/images/hero-igor-white.webp';
-import portrait from '../assets/images/igor-portrait-arms.webp';
 
 const lang = langFromUrl(Astro.url);
 const t = hero[lang];
@@ -44,112 +42,72 @@ const t = hero[lang];
             </p>
           </div>
           <div class="hero__actions hero__appear" style="--delay:0.4s">
-            <Button href="/contact" variant="light">{t.primary}</Button>
-            <Button href="/about" variant="outline">{t.secondary}</Button>
+            <Button href={links.telegram} variant="light" external>{t.primary}</Button>
+            <Button href="#contacts" variant="outline">{t.secondary}</Button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Intro -->
-  <section class="intro section container">
-    <div class="intro__text" data-reveal>
-      <h2 class="display-lg">Built from zero.<br />Through two acquisitions.</h2>
-      <p class="lead">As CTO, I owned hiring, processes and technical risk. The technology kept working.</p>
-      <Button href="/about">My timeline</Button>
-    </div>
-  </section>
-
-  <!-- Open source -->
-  <section class="section container">
-    <h2 class="display-lg projects__heading" data-reveal>Open source</h2>
-    <ul class="projects">
+  <!-- Контакты -->
+  <section class="contacts section container" id="contacts">
+    <h2 class="display-lg" data-reveal>Two ways to reach me.</h2>
+    <ul class="direct" data-reveal style="--delay:0.1s">
       {
-        projects.map((p, i) => (
-          <li data-reveal style={`--delay:${i * 0.06}s`}>
-            <a href={p.href} target="_blank" rel="noopener" class="project">
-              <div>
-                <h3 class="display-md">{p.title}</h3>
-                <p class="small">{p.text}</p>
-              </div>
-              <Icon name="arrow-up-right" size={36} class="project__icon" />
+        contacts.map((d) => (
+          <li>
+            <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="direct__item">
+              <span class="small">{d.label}</span>
+              <span class="display-sm">{d.value}</span>
+              <Icon name="arrow-up-right" size={28} class="direct__icon" />
             </a>
           </li>
         ))
       }
     </ul>
   </section>
-
-  <!-- Позиция -->
-  <section class="pov section container" data-reveal>
-    <p class="display-lg">The point isn’t to add AI. It’s to change what the business can run without you.</p>
-  </section>
-
-  <!-- Offer -->
-  <section class="section container">
-    <div class="about-card" data-reveal>
-      <div class="about-card__text">
-        <div class="about-card__intro">
-          <h2 class="display-lg">Make the conversion work.</h2>
-          <p class="lead">
-            Move an existing operation onto agents. Or turn an agent capability into a product and company. I work on the
-            architecture, processes and technical decisions behind either direction.
-          </p>
-          <div class="about-card__actions">
-            <Button href="/work">Work with me</Button>
-          </div>
-        </div>
-      </div>
-      <div class="about-card__media">
-        <Image src={portrait} alt="Igor Suvorov with arms crossed, wearing a white t-shirt" widths={[500, 900]} sizes="(max-width: 810px) 100vw, 45vw" />
-      </div>
-    </div>
-  </section>
-
-  <Cta
-    title="Two ways to reach me."
-    text={`Founders: Telegram @isuvorov. Engineers: I’m not hiring yet — send what you’ve built to ${links.jobs}.`}
-    button="Get in touch"
-  />
 </Layout>
 
 <style>
-  /* Open source */
-  .projects__heading {
-    margin-bottom: 48px;
+  /* Контакты */
+  .contacts h2 {
+    text-align: center;
   }
 
-  .projects {
+  .direct {
     display: flex;
     flex-direction: column;
+    max-width: 720px;
+    margin: 56px auto 0;
     list-style: none;
   }
 
-  .project {
-    display: flex;
+  .direct__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 32px 0;
+    gap: 4px 24px;
+    padding: 24px 0;
     border-top: 1px solid var(--line);
     transition: opacity 0.3s var(--ease);
   }
 
-  .project .small {
-    max-width: 640px;
-    margin-top: 12px;
+  .direct__item .small {
+    color: var(--faint);
   }
 
-  .project:hover {
+  .direct__item .display-sm {
+    grid-column: 1;
+  }
+
+  .direct__item :global(.direct__icon) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .direct__item:hover {
     opacity: 0.7;
-  }
-
-  /* Позиция */
-  .pov p {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
   }
 
   /* Hero: панель на весь экран, фото крупным планом с параллаксом, текст в правой колонке */
@@ -276,73 +234,6 @@ const t = hero[lang];
     }
   }
 
-  /* Intro */
-  .intro {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .intro__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-
-  .intro__text .lead {
-    max-width: 560px;
-    margin-bottom: 24px;
-  }
-
-  /* About card */
-  .about-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    padding: 48px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-  }
-
-  .about-card__text {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
-    min-width: 0;
-  }
-
-  .about-card__intro {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .about-card__intro .lead {
-    margin-bottom: 24px;
-  }
-
-  .about-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .about-card__media {
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-    aspect-ratio: 0.75;
-  }
-
-  .about-card__media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   @media (max-width: 1199.98px) {
     .hero__panel {
       padding: 0 32px;
@@ -355,10 +246,6 @@ const t = hero[lang];
 
     .hero__text h1 {
       font-size: 108px;
-    }
-    .about-card {
-      padding: 32px;
-      gap: 32px;
     }
   }
 
@@ -404,19 +291,6 @@ const t = hero[lang];
 
     .hero__text h1 {
       font-size: 80px;
-    }
-
-    .intro,
-    .about-card {
-      grid-template-columns: 1fr;
-    }
-
-    .about-card {
-      padding: 24px;
-    }
-
-    .about-card__media {
-      order: -1;
     }
   }
 </style>
