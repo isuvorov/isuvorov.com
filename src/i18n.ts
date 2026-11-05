@@ -27,6 +27,10 @@ export function switchLang(url: URL, to: Lang): string {
   return localize(to, rest.replace(/\.html$/, '').replace(/(^|\/)index$/, '') || '/');
 }
 
+// Дверь: кому, вопрос посетителю, что написать, кнопка.
+// Две двери = две половины слогана: бизнес → агенты (founders), агенты → бизнес (builders)
+type Door = { label: string; title: string; text: string; cta: string };
+
 type Texts = {
   /** <title> и описание для поисковиков; в RU и EL латинское имя — чтобы находились по «Igor Suvorov» */
   title: string;
@@ -38,8 +42,8 @@ type Texts = {
   secondary: string;
   /** блок контактов: заголовок и подписи двух дверей */
   doors: string;
-  founders: string;
-  engineers: string;
+  founders: Door;
+  builders: Door;
 };
 
 // Тексты RU и EL вычитаны Codex (лайф-менеджер: projects/personal-brand/files/copy-duet/cycle7-head/)
@@ -52,9 +56,19 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Convert your business into AI agents —', 'and AI agents into business.'],
     primary: 'Message me on Telegram',
     secondary: 'All contacts',
-    doors: 'Two ways to reach me.',
-    founders: 'Founders · Telegram',
-    engineers: 'Engineers · I’m not hiring yet — send what you’ve built',
+    doors: 'Two doors.',
+    founders: {
+      label: 'For founders',
+      title: 'Moving your business onto AI\u00a0agents?',
+      text: 'Tell me on Telegram what your business does and what your team spends most of its time on.',
+      cta: 'Write on Telegram',
+    },
+    builders: {
+      label: 'For builders',
+      title: 'Got a bot? Let’s turn it into a cash\u00a0machine.',
+      text: 'Tell me what your agent does and who already uses it.',
+      cta: 'Show me your bot',
+    },
   },
   ru: {
     title: 'Игорь Суворов (Igor Suvorov) — программист-предприниматель',
@@ -64,9 +78,19 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Превращаю бизнес в ИИ-агентов —', 'а ИИ-агентов в бизнесы.'],
     primary: 'Написать в Telegram',
     secondary: 'Все контакты',
-    doors: 'Два способа связаться со мной.',
-    founders: 'Фаундерам · Telegram',
-    engineers: 'Инженерам · пока не нанимаю — пришлите то, что сделали сами',
+    doors: 'Две двери.',
+    founders: {
+      label: 'Фаундерам',
+      title: 'Переводите бизнес на ИИ\u2011агентов?',
+      text: 'Напишите в Telegram, чем занимается ваш бизнес и на что ваша команда тратит больше всего времени.',
+      cta: 'Написать в Telegram',
+    },
+    builders: {
+      label: 'Авторам ботов',
+      title: 'Давайте сделаем из вашего бота кеш\u2011машину.',
+      text: 'Напишите, что умеет ваш агент и кто им уже пользуется.',
+      cta: 'Показать бота',
+    },
   },
   el: {
     title: 'Ίγκορ Σουβόροφ (Igor Suvorov) — προγραμματιστής και επιχειρηματίας',
@@ -76,8 +100,18 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Μετατρέψτε την επιχείρησή σας σε AI agents —', 'και τους AI agents σε επιχείρηση.'],
     primary: 'Μήνυμα στο Telegram',
     secondary: 'Όλες οι επαφές',
-    doors: 'Δύο τρόποι να επικοινωνήσετε μαζί μου.',
-    founders: 'Για ιδρυτές · Telegram',
-    engineers: 'Για μηχανικούς · Δεν κάνω προσλήψεις ακόμη — στείλτε μου κάτι που έχετε φτιάξει',
+    doors: 'Δύο πόρτες.',
+    founders: {
+      label: 'Για ιδρυτές',
+      title: 'Μεταφέρετε την επιχείρησή σας σε AI\u00a0agents;',
+      text: 'Γράψτε μου στο Telegram τι κάνει η επιχείρησή σας και σε τι αφιερώνει η ομάδα σας τον περισσότερο χρόνο.',
+      cta: 'Γράψτε μου στο Telegram',
+    },
+    builders: {
+      label: 'Για όσους δημιουργούν bots',
+      title: 'Ας κάνουμε το bot σας μηχανή που βγάζει λεφτά.',
+      text: 'Γράψτε μου τι κάνει ο agent σας και ποιος τον χρησιμοποιεί ήδη.',
+      cta: 'Δείξτε μου το bot',
+    },
   },
 };

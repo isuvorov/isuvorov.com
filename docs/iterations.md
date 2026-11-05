@@ -6,11 +6,15 @@
 
 Одна страница на EN / RU / EL:
 
-- **Hero:** имя, «Programmer & Entrepreneur · Limassol» (город отличает от тёзок), слоган «Convert your business into AI agents — and AI agents into business.»
+- **Hero:** имя, «Programmer & Entrepreneur» (RU — «Программист-предприниматель»), слоган «Convert your business into AI agents — and AI agents into business.»
 - **Кнопки:** «Message me on Telegram» ведёт прямо в Telegram, «All contacts» — к блоку ниже
-- **Две двери:** «Two ways to reach me.» Founders → Telegram @isuvorov, Engineers → job@isuvorov.com («I’m not hiring yet — send what you’ve built»)
+- **Две двери** (05.11.2026) — две половины слогана, обе в Telegram. Вид — тёмная CTA-панель Vosello с портретом (`DoorsPanel`):
+  - **Founders** — «Moving your business onto AI agents?», что написать: чем занимается бизнес и на что уходит время команды
+  - **Builders** — «Got a bot? Let’s turn it into a cash machine.» / «Давайте сделаем из вашего бота кеш-машину.», что написать: что умеет агент и кто им пользуется
+  - Дверь инженеров (job@, «not hiring yet») убрана с главной — это цель 4 итерации 2
+- **Лаборатория `/lab`** — все варианты дверей и все блоки полной версии сайта, на десктопе и в рамке телефона. Только в dev или `LAB=1`, в прод не собирается
 - **Подвал:** GitHub, LinkedIn, Telegram, hi@isuvorov.com
-- **Для Google:** JSON-LD `Person` со ссылками на GitHub, LinkedIn и Telegram, город — Limassol
+- **Для Google:** JSON-LD `Person` со ссылками на GitHub, LinkedIn и Telegram, город — Limassol (на странице города нет)
 
 Чего нет специально: About, Work with me, Contact, open source, FAQ. Всё это — итерация 2. Свёрстанные страницы лежат в коммите `e7cf2be` (`feat: rebuild site on astro`), их можно вернуть оттуда.
 

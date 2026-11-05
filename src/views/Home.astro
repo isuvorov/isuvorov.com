@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
-import Icon from '../components/Icon.astro';
 import LogoIS from '../components/LogoIS.astro';
 import { hero, langFromUrl } from '../i18n';
-import { contacts, links } from '../data/site';
+import { links } from '../data/site';
+import { DoorsPanel } from '../components/doors';
 import heroImage from '../assets/images/hero-igor-white.webp';
 
 const lang = langFromUrl(Astro.url);
@@ -55,66 +55,11 @@ const nameScale = lang === 'en' ? 1 : 0.74;
     </div>
   </section>
 
-  <!-- Контакты -->
-  <section class="contacts section container" id="contacts">
-    <h2 class="display-lg" data-reveal>{t.doors}</h2>
-    <ul class="direct" data-reveal style="--delay:0.1s">
-      {
-        contacts.map((d) => (
-          <li>
-            <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="direct__item">
-              <span class="small">{t[d.door]}</span>
-              <span class="display-sm">{d.value}</span>
-              <Icon name="arrow-up-right" size={28} class="direct__icon" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <!-- Две двери: вариант Panel, остальные — в лаборатории /lab -->
+  <DoorsPanel id="contacts" />
 </Layout>
 
 <style>
-  /* Контакты */
-  .contacts h2 {
-    text-align: center;
-  }
-
-  .direct {
-    display: flex;
-    flex-direction: column;
-    max-width: 720px;
-    margin: 56px auto 0;
-    list-style: none;
-  }
-
-  .direct__item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 4px 24px;
-    padding: 24px 0;
-    border-top: 1px solid var(--line);
-    transition: opacity 0.3s var(--ease);
-  }
-
-  .direct__item .small {
-    color: var(--faint);
-  }
-
-  .direct__item .display-sm {
-    grid-column: 1;
-  }
-
-  .direct__item :global(.direct__icon) {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-  }
-
-  .direct__item:hover {
-    opacity: 0.7;
-  }
-
   /* Hero: панель на весь экран, фото крупным планом с параллаксом, текст в правой колонке */
   .hero {
     height: calc(100svh - 64px);
