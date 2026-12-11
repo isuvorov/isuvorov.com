@@ -1,0 +1,23 @@
+---
+// Страница Home полной версии сайта (e7cf2be), собранная из блоков — для Storybook
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { people } from '../data/people';
+import HomeHero from '../blocks/HomeHero.astro';
+import HomeIntro from '../blocks/HomeIntro.astro';
+import HomeOpenSource from '../blocks/HomeOpenSource.astro';
+import HomePosition from '../blocks/HomePosition.astro';
+import HomeOffer from '../blocks/HomeOffer.astro';
+import HomeCta from '../blocks/HomeCta.astro';
+---
+
+<Nav person={people.igor} i18n />
+<main>
+  <HomeHero />
+  <HomeIntro />
+  <HomeOpenSource />
+  <HomePosition />
+  <HomeOffer />
+  <HomeCta />
+</main>
+<Footer person={people.igor} />

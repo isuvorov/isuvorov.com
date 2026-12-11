@@ -28,8 +28,8 @@ export function switchLang(url: URL, to: Lang): string {
 }
 
 // Дверь: кому, вопрос посетителю, что написать, кнопка.
-// Две двери = две половины слогана: бизнес → агенты (founders), агенты → бизнес (builders)
-type Door = { label: string; title: string; text: string; cta: string };
+// Два адресата блока контактов = две половины слогана: бизнес → агенты (founders), агенты → бизнес (builders)
+type Audience = { label: string; title: string; text: string; cta: string };
 
 type Texts = {
   /** <title> и описание для поисковиков; в RU и EL латинское имя — чтобы находились по «Igor Suvorov» */
@@ -40,10 +40,14 @@ type Texts = {
   lead: [string, string];
   primary: string;
   secondary: string;
-  /** блок контактов: заголовок и подписи двух дверей */
-  doors: string;
-  founders: Door;
-  builders: Door;
+  /** intro после hero: заголовок в две строки и строка под ним */
+  intro: { title: [string, string]; lead: string };
+  /** позиция — одна крупная фраза между hero и контактами */
+  position: string;
+  /** заголовок блока контактов (в вариантах Cards и List) */
+  contactsTitle: string;
+  founders: Audience;
+  builders: Audience;
 };
 
 // Тексты RU и EL вычитаны Codex (лайф-менеджер: projects/personal-brand/files/copy-duet/cycle7-head/)
@@ -56,7 +60,12 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Convert your business into AI agents —', 'and AI agents into business.'],
     primary: 'Message me on Telegram',
     secondary: 'All contacts',
-    doors: 'Two doors.',
+    intro: {
+      title: ['Built from zero.', 'Through two acquisitions.'],
+      lead: 'As CTO, I owned hiring, processes and technical risk. The technology kept working.',
+    },
+    position: 'The point isn’t to add AI. It’s to change what the business can run without you.',
+    contactsTitle: 'Two doors.',
     founders: {
       label: 'For founders',
       title: 'Moving your business onto AI\u00a0agents?',
@@ -67,7 +76,7 @@ export const hero: Record<Lang, Texts> = {
       label: 'For builders',
       title: 'Got a bot? Let’s turn it into a cash\u00a0machine.',
       text: 'Tell me what your agent does and who already uses it.',
-      cta: 'Show me your bot',
+      cta: 'Write on Telegram',
     },
   },
   ru: {
@@ -78,7 +87,12 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Превращаю бизнес в ИИ-агентов —', 'а ИИ-агентов в бизнесы.'],
     primary: 'Написать в Telegram',
     secondary: 'Все контакты',
-    doors: 'Две двери.',
+    intro: {
+      title: ['Построил с нуля.', 'Провёл через два поглощения.'],
+      lead: 'Как CTO я отвечал за найм, процессы и технические риски. Технология продолжала работать.',
+    },
+    position: 'Смысл не в том, чтобы добавить ИИ. А в том, чтобы всё больше в бизнесе работало без вас.',
+    contactsTitle: 'Две двери.',
     founders: {
       label: 'Фаундерам',
       title: 'Переводите бизнес на ИИ\u2011агентов?',
@@ -89,7 +103,7 @@ export const hero: Record<Lang, Texts> = {
       label: 'Авторам ботов',
       title: 'Давайте сделаем из вашего бота кеш\u2011машину.',
       text: 'Напишите, что умеет ваш агент и кто им уже пользуется.',
-      cta: 'Показать бота',
+      cta: 'Написать в Telegram',
     },
   },
   el: {
@@ -100,7 +114,12 @@ export const hero: Record<Lang, Texts> = {
     lead: ['Μετατρέψτε την επιχείρησή σας σε AI agents —', 'και τους AI agents σε επιχείρηση.'],
     primary: 'Μήνυμα στο Telegram',
     secondary: 'Όλες οι επαφές',
-    doors: 'Δύο πόρτες.',
+    intro: {
+      title: ['Το έχτισα από το μηδέν.', 'Πέρασε από δύο εξαγορές.'],
+      lead: 'Ως CTO, είχα την ευθύνη για τις προσλήψεις, τις διαδικασίες και το τεχνικό ρίσκο. Η τεχνολογία συνέχισε να λειτουργεί.',
+    },
+    position: 'Το θέμα δεν είναι να βάλεις AI. Είναι να μπορεί η επιχείρηση να κάνει περισσότερα χωρίς εσένα.',
+    contactsTitle: 'Δύο πόρτες.',
     founders: {
       label: 'Για ιδρυτές',
       title: 'Μεταφέρετε την επιχείρησή σας σε AI\u00a0agents;',
@@ -111,7 +130,7 @@ export const hero: Record<Lang, Texts> = {
       label: 'Για όσους δημιουργούν bots',
       title: 'Ας κάνουμε το bot σας μηχανή που βγάζει λεφτά.',
       text: 'Γράψτε μου τι κάνει ο agent σας και ποιος τον χρησιμοποιεί ήδη.',
-      cta: 'Δείξτε μου το bot',
+      cta: 'Γράψτε μου στο Telegram',
     },
   },
 };

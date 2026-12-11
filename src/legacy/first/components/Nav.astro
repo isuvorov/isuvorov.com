@@ -1,0 +1,178 @@
+---
+import Icon from './Icon.astro';
+import LogoIS from './LogoIS.astro';
+import type { Person } from '../data/people';
+import { langFromUrl, langNames, langs, localize, switchLang } from '../i18n';
+
+const { person, i18n = false } = Astro.props as { person: Person; i18n?: boolean };
+const lang = langFromUrl(Astro.url);
+const links = [
+  { href: `${person.base}/about`, label: 'About' },
+  { href: `${person.base}/work`, label: 'Work' },
+  ...(person.blog ? [{ href: `${person.base}/blog`, label: 'Blog' }] : []),
+  { href: `${person.base}/contact`, label: 'Contact' },
+].map((l) => ({ ...l, href: localize(lang, l.href) }));
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="nav">
+  <div class="nav__bar">
+    <a href={localize(lang, person.base || '/')} class="nav__logo" aria-label={`${person.name} — home`}>{person.initials === 'IS' ? <LogoIS /> : person.initials}</a>
+    <nav class="nav__links" aria-label="Main">
+      {links.map((l) => <a href={l.href} class:list={{ 'is-active': isActive(l.href) }}>{l.label}</a>)}
+    </nav>
+    {
+      i18n && (
+        <div class="nav__langs" aria-label="Language">
+          {langs.map((l) => (
+            <a href={switchLang(Astro.url, l)} hreflang={l} class:list={{ 'is-active': l === lang }}>
+              {langNames[l]}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <Icon name="menu" size={24} class="nav__icon-open" />
+      <Icon name="close" size={24} class="nav__icon-close" />
+    </button>
+  </div>
+  <nav class="nav__mobile" id="mobile-menu" aria-label="Mobile">
+    {links.map((l) => <a href={l.href} class:list={{ 'is-active': isActive(l.href) }}>{l.label}</a>)}
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector('.nav');
+  const toggle = header?.querySelector<HTMLButtonElement>('.nav__toggle');
+  toggle?.addEventListener('click', () => {
+    const open = header!.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>
+
+<style>
+  .nav {
+    position: relative;
+    z-index: 20;
+    background: var(--bg);
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    height: 64px;
+    padding-inline: var(--gutter);
+  }
+
+  .nav__logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+
+  /* Переключатель языков: справа от меню, на телефоне — перед кнопкой меню */
+  .nav__langs {
+    display: flex;
+    gap: 4px;
+    margin-left: -16px;
+  }
+
+  .nav__links {
+    margin-left: auto;
+  }
+
+  @media (max-width: 809.98px) {
+    .nav__langs {
+      margin-left: auto;
+      margin-right: -32px;
+    }
+  }
+
+  .nav__langs a {
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .nav__langs a.is-active {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 40px;
+  }
+
+  .nav__links a,
+  .nav__mobile a {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav__links a:hover,
+  .nav__links a.is-active,
+  .nav__mobile a.is-active {
+    color: var(--ink);
+  }
+
+  .nav__toggle {
+    display: none;
+    padding: 8px;
+    margin-right: -8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nav__icon-close,
+  .is-open .nav__icon-open {
+    display: none;
+  }
+
+  .is-open .nav__icon-close {
+    display: block;
+  }
+
+  .nav__mobile {
+    display: none;
+  }
+
+  @media (max-width: 809.98px) {
+    .nav__links {
+      display: none;
+    }
+
+    .nav__toggle {
+      display: block;
+    }
+
+    .is-open .nav__mobile {
+      position: absolute;
+      inset: 64px 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 16px var(--gutter) 32px;
+      background: var(--bg);
+      box-shadow: 0 20px 30px -20px rgb(0 0 0 / 0.2);
+    }
+
+    .nav__mobile a {
+      font-family: var(--font-display);
+      font-size: 36px;
+      letter-spacing: -0.02em;
+    }
+  }
+</style>

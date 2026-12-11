@@ -1,0 +1,17 @@
+---
+// Страница Work полной версии сайта (e7cf2be), собранная из блоков — для Storybook
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { people } from '../data/people';
+import WorkPageHero from '../blocks/WorkPageHero.astro';
+import WorkDirections from '../blocks/WorkDirections.astro';
+import WorkCta from '../blocks/WorkCta.astro';
+---
+
+<Nav person={people.igor} i18n />
+<main>
+  <WorkPageHero />
+  <WorkDirections />
+  <WorkCta />
+</main>
+<Footer person={people.igor} />

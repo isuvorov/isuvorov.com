@@ -1,0 +1,29 @@
+---
+// Страница Home первой сборки сайта, собранная из блоков — для Storybook
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { people } from '../data/people';
+import HomeHero from '../blocks/HomeHero.astro';
+import HomeIntro from '../blocks/HomeIntro.astro';
+import HomeFigures from '../blocks/HomeFigures.astro';
+import HomeTalks from '../blocks/HomeTalks.astro';
+import HomeQuote from '../blocks/HomeQuote.astro';
+import HomeAbout from '../blocks/HomeAbout.astro';
+import HomeNews from '../blocks/HomeNews.astro';
+import HomeFaq from '../blocks/HomeFaq.astro';
+import HomeCta from '../blocks/HomeCta.astro';
+---
+
+<Nav person={people.igor} i18n />
+<main>
+  <HomeHero />
+  <HomeIntro />
+  <HomeFigures />
+  <HomeTalks />
+  <HomeQuote />
+  <HomeAbout />
+  <HomeNews />
+  <HomeFaq />
+  <HomeCta />
+</main>
+<Footer person={people.igor} />

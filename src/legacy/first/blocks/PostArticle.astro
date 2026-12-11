@@ -1,0 +1,113 @@
+---
+// Блок «Article» со страницы Post первой сборки сайта — для Storybook
+import { Image } from 'astro:assets';
+import Prose from '../components/Prose.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { formatDay } from '../lib/format';
+import { langFromUrl } from '../i18n';
+import { getPosts, type Post } from '../lib/content';
+
+interface Props {
+  post?: Post;
+  more?: Post[];
+}
+
+// В Storybook пропсов нет — берём первую статью
+const all = await getPosts('en');
+const { post = all[0], more = all.slice(1, 4) } = Astro.props;
+const { Content } = post;
+const { title, date, readingTime, categories, cover, coverAlt } = post.data;
+---
+
+<article>
+  <header class="container head" data-reveal>
+    <span class="pill">{categories[0]}</span>
+    <h1 class="display-xl">{title}</h1>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{formatDay(date, langFromUrl(Astro.url))}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime}</span>
+    </p>
+  </header>
+
+  <div class="container cover" data-reveal style="--delay:0.1s">
+    <Image src={cover} alt={coverAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+  </div>
+
+  <div class="container section">
+    <Prose><Content /></Prose>
+    <Newsletter />
+  </div>
+</article>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 60px;
+    text-align: center;
+  }
+
+  h1 {
+    max-width: 760px;
+    font-size: clamp(56px, 7.5vw, 96px);
+    line-height: 1.05;
+  }
+
+  .meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .cover {
+    padding-top: 80px;
+  }
+
+  .cover :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.8;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .more__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .more__head :global(.btn) {
+    margin-bottom: 20px;
+  }
+
+  .more__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 809.98px) {
+    .cover {
+      padding-top: 48px;
+    }
+
+    .more__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .more__grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>

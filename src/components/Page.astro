@@ -1,0 +1,18 @@
+---
+// Тело страницы: меню, контент, подвал. Без <html> — поэтому страницы целиком видны в Storybook (Страницы/*)
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { people, type Person } from '../data/people';
+
+interface Props {
+  person?: Person;
+}
+
+const { person = people.igor } = Astro.props;
+---
+
+<Nav person={person} i18n={person === people.igor} />
+<main>
+  <slot />
+</main>
+<Footer person={person} />

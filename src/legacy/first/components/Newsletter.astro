@@ -1,0 +1,82 @@
+---
+import Button from './Button.astro';
+---
+
+<form class="newsletter" data-reveal data-newsletter>
+  <h4 class="newsletter__title">Join my newsletter</h4>
+  <p class="newsletter__text" data-newsletter-note>Stay updated with my work. No spam. Ever.</p>
+  <div class="newsletter__row">
+    <label class="sr-only" for="newsletter-email">Email</label>
+    <input id="newsletter-email" name="email" type="email" placeholder="jane@framer.com" autocomplete="email" required />
+    <Button type="submit">Submit</Button>
+  </div>
+</form>
+
+<script>
+  // Бэкенда нет: подтверждаем подписку прямо в форме
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) =>
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const note = form.querySelector('[data-newsletter-note]');
+      if (note) note.textContent = "Thanks — you're on the list.";
+      form.reset();
+    }),
+  );
+</script>
+
+<style>
+  .newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 600px;
+    margin: 64px auto 0;
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .newsletter__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .newsletter__text {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .newsletter__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  input {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--beige);
+    font-size: 14px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 809.98px) {
+    .newsletter__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

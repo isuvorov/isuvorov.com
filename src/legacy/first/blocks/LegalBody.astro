@@ -1,0 +1,27 @@
+---
+// Блок «Body» со страницы Legal первой сборки сайта — для Storybook
+import Prose from '../components/Prose.astro';
+import { getLegal, type LegalPage } from '../lib/content';
+
+interface Props {
+  page?: LegalPage;
+}
+
+// В Storybook пропсов нет — берём первую страницу
+const { page = (await getLegal('en'))[0] } = Astro.props;
+const { Content } = page;
+---
+
+<div class="container legal">
+  <Prose><Content /></Prose>
+</div>
+
+<style>
+  .legal {
+    padding-block: 80px var(--section);
+  }
+
+  .legal :global(h2) {
+    font-size: clamp(40px, 4.4vw, 56px);
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+// Блок «PageHero» со страницы Blog первой сборки сайта — для Storybook
+import PageHero from '../components/PageHero.astro';
+
+---
+
+<PageHero tag="Blog" title="News & Insights" text="Read to learn about the future of work." />
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-posts] > a');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let category = '';
+
+  const apply = () => {
+    const query = search?.value.trim().toLowerCase() ?? '';
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchCategory = !category || card.dataset.categories!.split(',').includes(category);
+      const matchQuery = !query || card.dataset.title!.includes(query);
+      card.hidden = !(matchCategory && matchQuery);
+      if (!card.hidden) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
+  };
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      category = chip.dataset.filter ?? '';
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      apply();
+    }),
+  );
+  search?.addEventListener('input', apply);
+</script>
+<style>
+  .blog {
+    padding-top: 80px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .toolbar__filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toolbar__label {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .toolbar__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .chip.is-active {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 180px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--faint);
+  }
+
+  .search input {
+    width: 100%;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .grid > :global([hidden]) {
+    display: none;
+  }
+
+  .empty {
+    padding: 64px 0;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  @media (max-width: 809.98px) {
+    .blog {
+      padding-top: 48px;
+    }
+
+    .toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search {
+      width: 100%;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

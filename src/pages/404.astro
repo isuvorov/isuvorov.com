@@ -1,16 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
+import Page from '../components/Page.astro';
 ---
 
 <Layout title="Page not found">
-  <section class="container not-found" data-reveal>
-    <span class="pill">Error</span>
-    <p class="code">404</p>
-    <h1 class="display-md">Page not found</h1>
-    <p class="lead">Sorry, nothing to see here. Navigate back home to continue.</p>
-    <Button href="/">Return home</Button>
-  </section>
+  <Page>
+    <section class="container not-found" data-reveal>
+      <span class="pill">Error</span>
+      <p class="code">404</p>
+      <h1 class="display-md">Page not found</h1>
+      <p class="lead">Sorry, nothing to see here. Navigate back home to continue.</p>
+      <Button href="/">Return home</Button>
+    </section>
+  </Page>
 </Layout>
 
 <style>

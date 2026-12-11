@@ -1,0 +1,118 @@
+---
+import type { Post } from '../lib/content';
+import { Image } from 'astro:assets';
+import { formatMonth } from '../lib/format';
+import { langFromUrl, localize } from '../i18n';
+
+interface Props {
+  post: Post;
+  /** feature — крупная карточка (верхний ряд), compact — малая, boxed — карточка на подложке для /blog */
+  variant?: 'feature' | 'compact' | 'boxed';
+  /** корень сайта персоны: '' у Игоря, '/maria' у Марии */
+  base?: string;
+}
+
+const { post, variant = 'feature', base = '' } = Astro.props;
+const { title, date, categories, cover, coverAlt } = post.data;
+const lang = langFromUrl(Astro.url);
+---
+
+<a href={localize(lang, `${base}/blog/${post.id}`)} class:list={['post', `post--${variant}`]} data-categories={categories.join(',')} data-title={title.toLowerCase()}>
+  <div class="post__media">
+    <Image src={cover} alt={coverAlt} widths={[480, 800, 1200]} sizes="(max-width: 810px) 100vw, 50vw" />
+  </div>
+  <div class="post__body">
+    <h3 class="post__title">{title}</h3>
+    <div class="post__meta">
+      <time datetime={date.toISOString()}>{formatMonth(date, lang)}</time>
+      {categories.map((c) => <span class="pill">{c}</span>)}
+    </div>
+  </div>
+</a>
+
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .post__media {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 1.25;
+  }
+
+  .post--compact .post__media {
+    aspect-ratio: 1.55;
+  }
+
+  .post__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+
+  .post:hover .post__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .post__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .post__title {
+    max-width: 380px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(32px, 3.75vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .post--compact .post__title {
+    max-width: 300px;
+    font-size: clamp(30px, 3.1vw, 40px);
+  }
+
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .post__meta time {
+    margin-right: 8px;
+  }
+
+  /* Карточка на подложке: заголовок сверху, картинка снизу */
+  .post--boxed {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.12);
+  }
+
+  .post--boxed .post__title {
+    max-width: none;
+  }
+
+  .post--boxed .pill {
+    background: var(--beige);
+  }
+
+  @media (max-width: 809.98px) {
+    .post--boxed {
+      padding: 20px;
+    }
+  }
+</style>

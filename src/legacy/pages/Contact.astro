@@ -1,0 +1,17 @@
+---
+// Страница Contact полной версии сайта (e7cf2be), собранная из блоков — для Storybook
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { people } from '../data/people';
+import ContactPageHero from '../blocks/ContactPageHero.astro';
+import ContactChannels from '../blocks/ContactChannels.astro';
+import ContactFaq from '../blocks/ContactFaq.astro';
+---
+
+<Nav person={people.igor} i18n />
+<main>
+  <ContactPageHero />
+  <ContactChannels />
+  <ContactFaq />
+</main>
+<Footer person={people.igor} />

@@ -3,3 +3,7 @@ dist/
 .astro/
 .DS_Store
 .env*.local
+
+# Storybook
+storybook-static/
+storybook-server/

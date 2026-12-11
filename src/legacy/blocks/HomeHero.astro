@@ -1,0 +1,355 @@
+---
+// Блок «Hero» со страницы Home полной версии сайта (e7cf2be) — для Storybook
+import { Image } from 'astro:assets';
+import Button from '../components/Button.astro';
+import LogoIS from '../components/LogoIS.astro';
+import { hero, langFromUrl } from '../i18n';
+import heroImage from '../../assets/images/hero-igor-white.webp';
+
+const lang = langFromUrl(Astro.url);
+const t = hero[lang];
+---
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__panel">
+    <div class="hero__media">
+      <!-- Исходник — PNG на 256 цветов, на боке видны кольца. AVIF их сглаживает -->
+      <Image
+        src={heroImage}
+        alt="Igor Suvorov speaking, gesturing towards the microphones in warm light"
+        format="avif"
+        quality={70}
+        widths={[640, 1448]}
+        sizes="(max-width: 810px) 962px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__grid">
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1 class="display-xl hero__appear" style="--delay:0.2s" data-logo-host aria-label={t.name}>
+            {t.name.startsWith('I') ? <><LogoIS letters="I" />{t.name.slice(1)}</> : t.name}
+          </h1>
+          <p class="hero__tagline hero__appear" style="--delay:0.25s">{t.tagline}</p>
+          <p class="hero__lead hero__appear" style="--delay:0.3s">
+            <span>{t.lead[0]}</span>
+            <span class="hero__lead-accent">{t.lead[1]}</span>
+          </p>
+        </div>
+        <div class="hero__actions hero__appear" style="--delay:0.4s">
+          <Button href="/contact" variant="light">{t.primary}</Button>
+          <Button href="/about" variant="outline">{t.secondary}</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Open source */
+  .projects__heading {
+    margin-bottom: 48px;
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+  }
+
+  .project {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .project .small {
+    max-width: 640px;
+    margin-top: 12px;
+  }
+
+  .project:hover {
+    opacity: 0.7;
+  }
+
+  /* Позиция */
+  .pov p {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Hero: панель на весь экран, фото крупным планом с параллаксом, текст в правой колонке */
+  .hero {
+    height: calc(100svh - 64px);
+    min-height: 640px;
+    padding: 0 8px 8px;
+  }
+
+  .hero__panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 48px;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    isolation: isolate;
+    animation: hero-rise 1.1s var(--ease) both;
+    --rise: 150px;
+  }
+
+  /* Фото на 300px длиннее панели — отсюда крупный план; при загрузке плавно отъезжает с 1.1 до 1 */
+  .hero__media {
+    position: absolute;
+    inset: 0 0 -300px;
+    z-index: -1;
+    animation: hero-zoom 2.4s var(--ease) both;
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    width: 100%;
+    max-width: var(--max);
+  }
+
+  .hero__content {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    min-width: 0;
+    color: var(--white);
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero__text h1 {
+    font-size: 124px;
+  }
+
+  .hero__tagline {
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  /* Слоган — две строки: тезис белым, разворот приглушённым, как отбивка */
+  .hero__lead {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 520px;
+    padding-left: 20px;
+    border-left: 2px solid rgb(255 255 255 / 0.35);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .hero__lead-accent {
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero__appear {
+    animation: hero-rise 1s var(--ease) both;
+    animation-delay: var(--delay, 0s);
+    --rise: 100px;
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__panel,
+    .hero__media,
+    .hero__appear {
+      animation: none;
+    }
+  }
+
+  /* Intro */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .intro__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .intro__text .lead {
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+
+  /* About card */
+  .about-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .about-card__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-width: 0;
+  }
+
+  .about-card__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-card__intro .lead {
+    margin-bottom: 24px;
+  }
+
+  .about-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .about-card__media {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 0.75;
+  }
+
+  .about-card__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1199.98px) {
+    .hero__panel {
+      padding: 0 32px;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero__text h1 {
+      font-size: 108px;
+    }
+    .about-card {
+      padding: 32px;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .hero {
+      height: auto;
+      min-height: calc(100svh - 64px);
+    }
+
+    .hero__panel {
+      align-items: flex-end;
+      min-height: calc(100svh - 72px);
+      padding: 24px;
+    }
+
+    /* На телефоне фото фиксированной ширины со сдвигом влево и тень под текстом */
+    .hero__media {
+      inset: 0 auto -300px -208px;
+      width: 962px;
+    }
+
+    .hero__panel::after {
+      content: '';
+      position: absolute;
+      inset: 40% 0 0;
+      z-index: -1;
+      background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__content {
+      grid-column: 1;
+      gap: 32px;
+    }
+
+    .hero__lead {
+      padding-left: 16px;
+      font-size: 21px;
+    }
+
+    .hero__text h1 {
+      font-size: 80px;
+    }
+
+    .intro,
+    .about-card {
+      grid-template-columns: 1fr;
+    }
+
+    .about-card {
+      padding: 24px;
+    }
+
+    .about-card__media {
+      order: -1;
+    }
+  }
+</style>

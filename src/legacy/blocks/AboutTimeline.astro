@@ -1,0 +1,243 @@
+---
+// Блок «Timeline» со страницы About полной версии сайта (e7cf2be) — для Storybook
+import Button from '../components/Button.astro';
+import { timeline } from '../data/site';
+---
+
+<!-- Timeline -->
+<section class="timeline section container">
+  <div class="timeline__intro">
+    <h2 class="display-lg">Timeline</h2>
+    <Button href="/work">Work with me</Button>
+  </div>
+  <ol class="timeline__list" data-timeline>
+    {
+      timeline.map((item) => (
+        <li class="milestone" data-milestone>
+          <span class="pill">{item.year}</span>
+          <h3 class="display-md">{item.title}</h3>
+          <p class="small">{item.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  // Линия таймлайна заполняется по мере прокрутки, пройденные пункты подсвечиваются
+  const list = document.querySelector<HTMLElement>('[data-timeline]');
+  const milestones = document.querySelectorAll<HTMLElement>('[data-milestone]');
+  const update = () => {
+    if (!list) return;
+    const rect = list.getBoundingClientRect();
+    const anchor = window.innerHeight * 0.55;
+    const progress = Math.min(Math.max((anchor - rect.top) / rect.height, 0), 1);
+    list.style.setProperty('--progress', String(progress));
+    milestones.forEach((m) => m.classList.toggle('is-active', m.getBoundingClientRect().top < anchor));
+  };
+  update();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+</script>
+
+<style>
+  /* Intro */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  .intro__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .intro__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+    color: var(--muted);
+  }
+
+  .intro__signature {
+    margin-top: 8px;
+    font-family: var(--font-script);
+    font-size: 30px;
+    line-height: 1.6;
+    transform: rotate(-3deg);
+  }
+
+  .intro__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 0.8;
+  }
+
+  .intro__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .timeline__intro {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .timeline__intro .lead {
+    margin-bottom: 32px;
+  }
+
+  .timeline__list {
+    --progress: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+    margin: 0;
+    padding: 0 0 0 80px;
+    list-style: none;
+  }
+
+  /* Серая направляющая и тёмная заливка поверх неё */
+  .timeline__list::before,
+  .timeline__list::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    border-radius: 2px;
+  }
+
+  .timeline__list::before {
+    bottom: 0;
+    background: var(--white);
+  }
+
+  .timeline__list::after {
+    height: calc(var(--progress) * 100%);
+    background: var(--ink);
+  }
+
+  .milestone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    opacity: 0.35;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .milestone.is-active {
+    opacity: 1;
+  }
+
+  .milestone::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: -85px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: background-color 0.4s;
+  }
+
+  .milestone.is-active::before {
+    background: var(--ink);
+  }
+
+  .milestone h3 {
+    margin-top: 12px;
+  }
+
+  .milestone .small {
+    max-width: 440px;
+    margin-top: 8px;
+  }
+
+  /* Awards */
+  .awards > h2 {
+    margin-bottom: 48px;
+  }
+
+  .awards__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .award {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .award .small {
+    max-width: 260px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 809.98px) {
+    .intro,
+    .timeline {
+      grid-template-columns: 1fr;
+    }
+
+    .intro {
+      padding-top: 40px;
+    }
+
+    .timeline__intro {
+      position: static;
+    }
+
+    .timeline__list {
+      gap: 64px;
+      padding-left: 32px;
+    }
+
+    .milestone::before {
+      left: -37px;
+    }
+
+    .award {
+      grid-template-columns: 1fr auto;
+      padding: 24px;
+    }
+
+    .award .small {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+</style>

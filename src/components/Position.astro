@@ -1,0 +1,23 @@
+---
+// Позиция: одна крупная фраза между hero и контактами. Блок «Position» полной версии сайта (Legacy/Full site)
+import { hero, langFromUrl, type Lang } from '../i18n';
+
+interface Props {
+  /** Язык; по умолчанию — из адреса страницы */
+  lang?: Lang;
+}
+
+const t = hero[Astro.props.lang ?? langFromUrl(Astro.url)];
+---
+
+<section class="pov section container" data-reveal>
+  <p class="display-lg">{t.position}</p>
+</section>
+
+<style>
+  .pov p {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+</style>

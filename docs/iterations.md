@@ -8,11 +8,11 @@
 
 - **Hero:** имя, «Programmer & Entrepreneur» (RU — «Программист-предприниматель»), слоган «Convert your business into AI agents — and AI agents into business.»
 - **Кнопки:** «Message me on Telegram» ведёт прямо в Telegram, «All contacts» — к блоку ниже
-- **Две двери** (05.11.2026) — две половины слогана, обе в Telegram. Вид — тёмная CTA-панель Vosello с портретом (`DoorsPanel`):
+- **Контакты** (05.11.2026) — два адресата, две половины слогана, оба в Telegram. Вид — тёмная CTA-панель Vosello с портретом (`src/components/Contacts.astro`); отклонённые варианты — в `src/legacy/contacts/`:
   - **Founders** — «Moving your business onto AI agents?», что написать: чем занимается бизнес и на что уходит время команды
   - **Builders** — «Got a bot? Let’s turn it into a cash machine.» / «Давайте сделаем из вашего бота кеш-машину.», что написать: что умеет агент и кто им пользуется
   - Дверь инженеров (job@, «not hiring yet») убрана с главной — это цель 4 итерации 2
-- **Лаборатория `/lab`** — все варианты дверей и все блоки полной версии сайта, на десктопе и в рамке телефона. Только в dev или `LAB=1`, в прод не собирается
+- **Storybook** (`npm run dev:storybook`, вместе с Astro — `npm run dev`): Pages и Sections — только то, что на сайте сейчас; Legacy — страницы и блоки полной версии сайта и отклонённые варианты контактов; ширина — кнопкой Viewport
 - **Подвал:** GitHub, LinkedIn, Telegram, hi@isuvorov.com
 - **Для Google:** JSON-LD `Person` со ссылками на GitHub, LinkedIn и Telegram, город — Limassol (на странице города нет)
 

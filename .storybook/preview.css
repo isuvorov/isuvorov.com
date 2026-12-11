@@ -1,0 +1,5 @@
+/* В Storybook нет скрипта появления при скролле из Layout — показываем блоки сразу */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
