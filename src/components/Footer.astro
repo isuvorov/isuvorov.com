@@ -1,15 +1,9 @@
 ---
 import type { Person } from '../data/people';
 import { langFromUrl, localize } from '../i18n';
-import { links as contacts } from '../data/site';
+import { contactLinks as links } from '../data/site';
 
 const { person } = Astro.props as { person: Person };
-const links = [
-  { href: contacts.github, label: 'GitHub' },
-  { href: contacts.linkedin, label: 'LinkedIn' },
-  { href: contacts.telegram, label: 'Telegram' },
-  { href: `mailto:${contacts.email}`, label: contacts.email },
-];
 ---
 
 <footer class="footer">

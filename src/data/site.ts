@@ -8,9 +8,9 @@ export const links = {
   jobs: 'job@isuvorov.com',
 };
 
-// Два адресата блока контактов — две половины слогана, оба ведут в Telegram; тексты — в i18n.ts.
-// Почта, GitHub и LinkedIn — в подвале
-export const contacts = [
-  { door: 'founders', value: '@isuvorov', href: links.telegram, external: true },
-  { door: 'builders', value: '@isuvorov', href: links.telegram, external: true },
-] as const;
+export const contactLinks = [
+  { href: links.github, label: 'GitHub' },
+  { href: links.linkedin, label: 'LinkedIn' },
+  { href: links.telegram, label: 'Telegram' },
+  { href: `mailto:${links.email}`, label: links.email },
+];

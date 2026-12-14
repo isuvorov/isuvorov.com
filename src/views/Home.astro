@@ -1,16 +1,8 @@
 ---
-// Главная без <html>: тело страницы. Обёртку Layout добавляют маршруты в src/pages/
 import Page from '../components/Page.astro';
 import Hero from '../components/Hero.astro';
-import Intro from '../components/Intro.astro';
-import Position from '../components/Position.astro';
-import Contacts from '../components/Contacts.astro';
 ---
 
 <Page>
   <Hero />
-  <Intro />
-  <Position />
-  <!-- Отклонённые варианты контактов — в Storybook, Legacy/Contacts -->
-  <Contacts id="contacts" />
 </Page>

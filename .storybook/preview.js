@@ -22,13 +22,11 @@ export default {
     layout: 'fullscreen',
     backgrounds: { disable: true },
     viewport: { options: viewports },
-    // Pages и Sections — только то, что сейчас на сайте; всё прошлое — в Legacy
     options: {
       storySort: {
         order: [
           'Pages',
-          'Sections', ['Nav', 'Hero', 'Intro', 'Position', 'Contacts', 'Contacts Cards', 'Footer'],
-          'Legacy', ['Full site', ['Pages', 'Sections'], 'First build', ['Pages', 'Sections'], 'Contacts'],
+          'Sections', ['Nav', 'Hero', 'Footer'],
         ],
       },
     },
