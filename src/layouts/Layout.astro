@@ -54,6 +54,7 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={new URL(switchLang(Astro.url, 'en'), site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body>
     <!-- Меню и подвал — в components/Page.astro, его подключает каждая страница -->

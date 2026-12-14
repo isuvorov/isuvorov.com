@@ -5,6 +5,11 @@ import Page from '../components/Page.astro';
 ---
 
 <Layout title="Page not found">
+  <script is:inline slot="head">
+    if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
+      location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+    }
+  </script>
   <Page>
     <section class="container not-found" data-reveal>
       <span class="pill">Error</span>
